@@ -1,7 +1,3 @@
-# GTSC Gemstone Suite: portfolio demonstration
+# Local demonstration
 
-Gemstone report creation, verification and business website.
-
-These images contain the cleaned application source, without production databases or private configuration. They are stored in a private Docker Hub repository. Runtime secrets are supplied by the local demo launcher.
-
-- `lakshaywalia666/portfolio-demos:gtsc-gemstone-suite-20261010-1`
+Use compose.demo.yml with generated environment credentials. The schema is empty and all verification data is fictional. No client branding or real certificates are included.

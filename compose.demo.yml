@@ -1,0 +1,30 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.demo
+    ports: ["127.0.0.1:8080:80"]
+    environment:
+      PORTFOLIO_DEMO: "1"
+      GTSC_DB_HOST: db
+      GTSC_DB_USER: demo
+      GTSC_DB_NAME: gemlab_demo
+      GTSC_DB_PASSWORD: ${DEMO_DB_PASSWORD:?Set DEMO_DB_PASSWORD}
+      GTSC_MAKER_PASSWORD_HASH: ${DEMO_MAKER_PASSWORD_HASH:?Set DEMO_MAKER_PASSWORD_HASH}
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: gemlab_demo
+      MARIADB_USER: demo
+      MARIADB_PASSWORD: ${DEMO_DB_PASSWORD:?Set DEMO_DB_PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - ./demo/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
